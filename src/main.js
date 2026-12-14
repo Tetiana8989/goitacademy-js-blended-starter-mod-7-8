@@ -48,3 +48,29 @@ const sales = {
     { label: '4 тиждень', value: 108 },
   ],
 };
+
+// { <li class="product">
+//   <img src="{image}" alt="{name}" />
+//   <h2>{name}</h2>
+//   <p>{category}</p>
+//   <p>{price} грн</p>
+//   <button class="js-details" type="button" data-id="{id}">Детальніше</button>
+// </li>}
+
+const list = document.querySelector(".products");
+
+function renderProducts(arr) {
+  const markup = arr.map(item =>
+    `<li class="product">
+      <img src="${image}" alt="${name}" />
+      <h2>${name}</h2>
+      <p>${category}</p>
+      <p>${price} грн</p>
+   <button class="js-details" type="button" data-id="${id}">Детальніше</button>
+ </li>`)
+  .join("");
+
+  list.insertAdjacentHTML("beforeend", markup)
+}
+
+renderProducts(products);
