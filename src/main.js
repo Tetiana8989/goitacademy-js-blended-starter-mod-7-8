@@ -57,20 +57,25 @@ const sales = {
 //   <button class="js-details" type="button" data-id="{id}">Детальніше</button>
 // </li>}
 
-const list = document.querySelector(".products");
+const refs = {
+  list: document.querySelector('.js-products'),
+};
 
 function renderProducts(arr) {
-  const markup = arr.map(item =>
-    `<li class="product">
-      <img src="${image}" alt="${name}" />
-      <h2>${name}</h2>
-      <p>${category}</p>
-      <p>${price} грн</p>
-   <button class="js-details" type="button" data-id="${id}">Детальніше</button>
- </li>`)
-  .join("");
-
-  list.insertAdjacentHTML("beforeend", markup)
+  const murkup = arr
+    .map(item => {
+      return `<li class="product">
+        <img src="${item.image}" alt="${item.name}" />
+        <h2>${item.name}</h2>
+        <p>${item.category}</p>
+        <p>${item.price} грн</p>
+        <button class="js-details" type="button" data-id="${item.id}">
+          Детальніше
+        </button>
+      </li>`;
+    })
+    .join('');
+  refs.list.innerHTML = murkup;
 }
 
 renderProducts(products);
